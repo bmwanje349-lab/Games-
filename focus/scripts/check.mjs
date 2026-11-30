@@ -3,7 +3,7 @@ import { Script } from "node:vm";
 import { spawnSync } from "node:child_process";
 
 const html = readFileSync("public/index.html", "utf8");
-const inline = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+const inline = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!inline) throw new Error("Could not find the app script in public/index.html");
 new Script(inline[1], { filename: "public/index.html:inline-script" });
 new Script(readFileSync("public/sw.js", "utf8"), { filename: "public/sw.js" });
