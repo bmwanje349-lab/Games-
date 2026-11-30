@@ -1,0 +1,24 @@
+name: Focus CI
+on:
+  pull_request:
+    paths:
+      - "focus/**"
+      - ".github/workflows/focus-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "focus/**"
+      - ".github/workflows/focus-ci.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: focus
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run check
