@@ -4,7 +4,7 @@ Focus is a mobile-first productivity app with a Pomodoro timer, task list, local
 
 ## Project layout
 
-- `index.html` — responsive app UI and browser-side interactions.
+- `public/index.html` — responsive app UI and browser-side interactions.
 - `server.js` — Express API; keeps the provider key on the server.
 - `.env.example` — environment variable template.
 
