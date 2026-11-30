@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Focus — AI Productivity",
+  "short_name": "Focus",
+  "description": "A calmer way to plan, focus and make progress with your AI coach.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

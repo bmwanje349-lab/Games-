@@ -1,0 +1,8 @@
+{
+  "appId": "com.bmwanje.focus",
+  "appName": "Focus",
+  "webDir": "public",
+  "android": {
+    "allowMixedContent": false
+  }
+}

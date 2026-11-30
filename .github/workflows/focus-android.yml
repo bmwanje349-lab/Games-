@@ -1,0 +1,60 @@
+name: Build Focus Android APK
+
+on:
+  push:
+    branches: [feature/focus-ai-product]
+    paths:
+      - "focus/**"
+      - ".github/workflows/focus-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-focus-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: focus
+    steps:
+      - name: Check out Focus branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/focus-ai-product
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Install web and Capacitor dependencies
+        run: npm install
+      - name: Validate Focus web app
+        run: npm run check
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync web assets into Android project
+        run: npx cap sync android
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - name: Verify APK
+        run: test -s android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload Focus APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Focus-Android-debug
+          path: focus/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
