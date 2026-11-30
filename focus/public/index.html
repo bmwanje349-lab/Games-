@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="Focus is your personal workspace for deep work, thoughtful planning and AI-powered accountability.">
+<meta name="theme-color" content="#0b0d12"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Focus is your personal workspace for deep work, thoughtful planning and AI-powered accountability.">
 <title>Focus — Make room for your best work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -103,6 +103,6 @@ function loadSettings(){$('focusLength').value=data.settings.focus;$('shortLengt
 $('saveSettings').onclick=()=>{const vals={focus:+$('focusLength').value,short:+$('shortLength').value,long:+$('longLength').value,goal:+$('dailyGoal').value};if(vals.focus<5||vals.focus>90||vals.short<1||vals.short>30||vals.long<5||vals.long>60||vals.goal<15||vals.goal>600||Object.values(vals).some(v=>!Number.isFinite(v))){toast('Please check the allowed ranges.');return}data.settings=vals;save();setMode(mode);updateStats();toast('Preferences saved.')};
 $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='focus-backup-'+DAY()+'.json';a.click();URL.revokeObjectURL(url)};
 $('clearData').onclick=()=>{if(confirm('Permanently clear Focus data from this browser?')){localStorage.removeItem(KEY);data=structuredClone(defaults);renderTasks();updateStats();loadSettings();setMode('focus');toast('Local data cleared.') }};
-updateHeader();loadSettings();renderTasks();updateStats();renderTimer();
+updateHeader();loadSettings();renderTasks();updateStats();renderTimer();\nif('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();</script>
 </body></html>
